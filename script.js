@@ -105,38 +105,58 @@ doneBtn.addEventListener("click", function () {
 
 });
 
-// Category Filter
+// Category Filter and Search
 const categoryButtons = document.querySelectorAll(".category-btn");
+const searchBox = document.getElementById("search-box");
 
-categoryButtons.forEach(function (button) {
+let selectedCategory = "all";
 
-    button.addEventListener("click", function () {
+// Filter Products Function
+function filterProducts() {
 
-        // Remove active class from all buttons
-        categoryButtons.forEach(function (btn) {
+    const searchText = searchBox.value.toLowerCase();
+
+    const filteredProducts = allProducts.filter(function(product) {
+
+        const matchesSearch = product.title.toLowerCase().includes(searchText);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            product.category === selectedCategory ||
+            (product.tags && product.tags.includes(selectedCategory));
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    displayProducts(filteredProducts);
+}
+
+
+// Category Button Click
+categoryButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        categoryButtons.forEach(function(btn) {
             btn.classList.remove("active");
         });
 
-        // Add active class to clicked button
         button.classList.add("active");
 
-        const selectedCategory = button.getAttribute("data-category");
+        selectedCategory = button.getAttribute("data-category");
 
-        if (selectedCategory === "all") {
-
-            displayProducts(allProducts);
-
-        } else {
-
-            const filteredProducts = allProducts.filter(function (product) {
-                return product.category === selectedCategory ||
-                    (product.tags && product.tags.includes(selectedCategory));
-            });
-
-            displayProducts(filteredProducts);
-        }
+        filterProducts();
 
     });
+
+});
+
+
+// Search Box
+searchBox.addEventListener("input", function() {
+
+    filterProducts();
 
 });
 
