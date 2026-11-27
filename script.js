@@ -1,0 +1,159 @@
+const productGrid = document.getElementById("productGrid");
+
+const apiURL = "https://dummyjson.com/products/category/beauty";
+
+let allProducts = [];
+
+async function loadProducts() {
+
+    try {
+
+        productGrid.innerHTML = "<p>Loading products...</p>";
+
+        const response = await fetch(apiURL);
+
+        const data = await response.json();
+
+        const products = data.products;
+
+
+        allProducts = products;
+
+        displayProducts(allProducts);
+
+
+    }
+    catch (error) {
+
+        productGrid.innerHTML =
+            "<p>Unable to load products. Please try again.</p>";
+
+        console.log(error);
+    }
+}
+
+// Get form elements
+const addProductBtn = document.getElementById("addProductBtn");
+const addProductForm = document.getElementById("addProductForm");
+
+const doneBtn = document.getElementById("doneBtn");
+
+// Open Add Product Form
+addProductBtn.addEventListener("click", function () {
+
+    addProductForm.style.display = "block";
+
+});
+
+// Done button click
+doneBtn.addEventListener("click", function () {
+
+    const category = document.getElementById("productCategory").value;
+
+    // Get input values
+    const name = document.getElementById("productName").value;
+    const imageFile = document.getElementById("productImage").files[0];
+    const price = document.getElementById("productPrice").value;
+    const rating = document.getElementById("productRating").value;
+
+    // Check empty fields
+    if (name === "" || !imageFile || price === "" ||
+        rating === "" || category === "") {
+
+        alert("Please fill all fields!");
+
+        return;
+    }
+
+    // Read selected image
+    const reader = new FileReader();
+
+    reader.onload = function (event) {
+
+        // Create new product
+        const newProduct = {
+            id: Date.now(),
+            title: name,
+            thumbnail: event.target.result,
+            price: Number(price),
+            rating: Number(rating),
+            category: category
+        };
+
+        // Add product to array
+        allProducts.push(newProduct);
+
+        // Display all products
+        displayProducts(allProducts);
+
+        // Clear form
+        document.getElementById("productName").value = "";
+        document.getElementById("productImage").value = "";
+        document.getElementById("productPrice").value = "";
+        document.getElementById("productRating").value = "";
+        document.getElementById("productCategory").value = "";
+
+        // Hide form
+        addProductForm.style.display = "none";
+
+        alert("Product added successfully!");
+
+    };
+
+    reader.readAsDataURL(imageFile);
+
+});
+
+
+// Display products in cards
+function displayProducts(products) {
+
+    productGrid.innerHTML = "";
+
+    products.forEach(function (product) {
+
+        const card = `
+
+            <div class="col-12 col-sm-6 col-lg-4">
+
+                <div class="card product-card shadow-sm">
+
+                    <img src="${product.thumbnail}" 
+                         class="card-img-top"
+                         alt="${product.title}">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            ${product.title}
+                        </h5>
+
+                        <p class="product-price">
+                            $${product.price.toFixed(2)}
+                        </p>
+
+                        <p class="product-rating">
+                            ⭐ ${product.rating}
+                        </p>
+
+                        <button class="add-cart-btn">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+        productGrid.innerHTML += card;
+
+    });
+
+}
+
+
+// Call function
+loadProducts(); 

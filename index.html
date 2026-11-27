@@ -84,28 +84,66 @@
                     </button>
                 </div>
 
-                <div class="row g-3" id="productGrid">
-                    <div class="col">
-                        <div class="card shadow-sm"> <svg aria-label="Placeholder: Thumbnail"
-                                class="bd-placeholder-img card-img-top" height="150"
-                                preserveAspectRatio="xMidYMid slice" role="img" width="100%"
-                                xmlns="http://www.w3.org/2000/svg">
-                                <title>Placeholder</title>
-                                <rect width="100%" height="100%" fill="#55595c"></rect><text x="50%" y="50%"
-                                    fill="#eceeef" dy=".3em">Thumbnail</text>
-                            </svg>
-                            <div class="card-body">
-                                <p class="card-text">This is a wider card with supporting text below as a natural
-                                    lead-in to additional content. This content is a little bit longer.</p>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <div class="btn-group"> <button type="button"
-                                            class="btn btn-sm btn-outline-secondary">View</button> <button type="button"
-                                            class="btn btn-sm btn-outline-secondary">Edit</button> </div> <small
-                                        class="text-body-secondary">9 mins</small>
-                                </div>
-                            </div>
-                        </div>
+                <!-- Add Product Button -->
+                <div class="d-flex justify-content-end mb-3">
+
+                    <button class="btn add-product-btn" id="addProductBtn">
+                        + Add Product
+                    </button>
+
+                </div>
+
+                <!-- Add Product Form -->
+                <div class="add-product-form mb-4" id="addProductForm">
+
+                    <h4>✨ Add New Product</h4>
+
+                    <div class="mb-3">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" class="form-control" id="productName" placeholder="Enter product name">
                     </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Product Image</label>
+                        <input type="file" class="form-control" id="productImage" accept="image/*">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Product Price (Rs.)</label>
+                        <input type="number" class="form-control" id="productPrice" placeholder="Enter price">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Product Rating</label>
+                        <input type="number" class="form-control" id="productRating" placeholder="Enter rating" min="0"
+                            max="5" step="0.1">
+                    </div>
+
+                    <!-- Product Category -->
+                    <div class="mb-3">
+
+                        <label class="form-label">Product Category</label>
+
+                        <select class="form-select" id="productCategory">
+
+                            <option value="">Select Category</option>
+                            <option value="lipstick">Lipstick</option>
+                            <option value="foundation">Foundation</option>
+                            <option value="mascara">Mascara</option>
+                            <option value="skincare">Skincare</option>
+
+                        </select>
+
+                    </div>
+
+                    <button class="btn add-product-btn" id="doneBtn">
+                        Done
+                    </button>
+
+                </div>
+
+                <div class="row g-3" id="productGrid">
+
                 </div>
 
             </div>
