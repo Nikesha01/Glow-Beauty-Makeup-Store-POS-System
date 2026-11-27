@@ -18,6 +18,7 @@ async function loadProducts() {
 
 
         allProducts = products;
+        console.log(allProducts);
 
         displayProducts(allProducts);
 
@@ -101,6 +102,41 @@ doneBtn.addEventListener("click", function () {
     };
 
     reader.readAsDataURL(imageFile);
+
+});
+
+// Category Filter
+const categoryButtons = document.querySelectorAll(".category-btn");
+
+categoryButtons.forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+        // Remove active class from all buttons
+        categoryButtons.forEach(function (btn) {
+            btn.classList.remove("active");
+        });
+
+        // Add active class to clicked button
+        button.classList.add("active");
+
+        const selectedCategory = button.getAttribute("data-category");
+
+        if (selectedCategory === "all") {
+
+            displayProducts(allProducts);
+
+        } else {
+
+            const filteredProducts = allProducts.filter(function (product) {
+                return product.category === selectedCategory ||
+                    (product.tags && product.tags.includes(selectedCategory));
+            });
+
+            displayProducts(filteredProducts);
+        }
+
+    });
 
 });
 
