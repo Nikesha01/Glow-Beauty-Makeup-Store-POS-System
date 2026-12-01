@@ -3,6 +3,7 @@ const productGrid = document.getElementById("productGrid");
 const apiURL = "https://dummyjson.com/products/category/beauty";
 
 let allProducts = [];
+let cart = [];
 
 async function loadProducts() {
 
@@ -116,7 +117,7 @@ function filterProducts() {
 
     const searchText = searchBox.value.toLowerCase();
 
-    const filteredProducts = allProducts.filter(function(product) {
+    const filteredProducts = allProducts.filter(function (product) {
 
         const matchesSearch = product.title.toLowerCase().includes(searchText);
 
@@ -134,11 +135,11 @@ function filterProducts() {
 
 
 // Category Button Click
-categoryButtons.forEach(function(button) {
+categoryButtons.forEach(function (button) {
 
-    button.addEventListener("click", function() {
+    button.addEventListener("click", function () {
 
-        categoryButtons.forEach(function(btn) {
+        categoryButtons.forEach(function (btn) {
             btn.classList.remove("active");
         });
 
@@ -154,7 +155,7 @@ categoryButtons.forEach(function(button) {
 
 
 // Search Box
-searchBox.addEventListener("input", function() {
+searchBox.addEventListener("input", function () {
 
     filterProducts();
 
@@ -192,7 +193,7 @@ function displayProducts(products) {
                             ⭐ ${product.rating}
                         </p>
 
-                        <button class="add-cart-btn">
+                        <button class="add-cart-btn" data-id="${product.id}">
                             Add to Cart
                         </button>
 
@@ -209,6 +210,92 @@ function displayProducts(products) {
     });
 
 }
+
+// Display Cart Products
+function displayCart() {
+
+    const cartItems = document.getElementById("cartItems");
+    const subtotal = document.getElementById("subtotal");
+    const total = document.getElementById("total");
+
+    cartItems.innerHTML = "";
+
+    let totalPrice = 0;
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+            <div class="empty-cart">
+                <span>🛍️</span>
+                <p>Your cart is empty</p>
+                <small>Add products to start a sale</small>
+            </div>
+        `;
+
+    } else {
+
+        cart.forEach(function (product) {
+
+            totalPrice += product.price * product.quantity;
+
+            const item = `
+        <div class="cart-item mb-3">
+
+            <div class="d-flex justify-content-between">
+                <span>${product.title}</span>
+                <strong>Rs. ${(product.price * product.quantity).toFixed(2)}</strong>
+            </div>
+
+            <small>Quantity: ${product.quantity}</small>
+
+        </div>
+    `;
+
+            cartItems.innerHTML += item;
+
+        });
+
+    }
+
+    subtotal.innerText = "Rs. " + totalPrice.toFixed(2);
+
+    total.innerText = "Rs. " + totalPrice.toFixed(2);
+
+}
+
+
+// Add to Cart
+productGrid.addEventListener("click", function (event) {
+
+    if (event.target.classList.contains("add-cart-btn")) {
+
+        const productId = Number(event.target.getAttribute("data-id"));
+
+        const selectedProduct = allProducts.find(function (product) {
+            return product.id === productId;
+        });
+
+        const existingProduct = cart.find(function (product) {
+            return product.id === productId;
+        });
+
+        if (existingProduct) {
+
+            existingProduct.quantity++;
+
+        } else {
+
+            selectedProduct.quantity = 1;
+
+            cart.push(selectedProduct);
+
+        }
+
+        displayCart();
+
+    }
+
+});
 
 
 // Call function
