@@ -348,5 +348,84 @@ clearBtn.addEventListener("click", function() {
 
 });
 
+// Checkout
+const checkoutBtn = document.getElementById("checkoutBtn");
+
+checkoutBtn.addEventListener("click", function() {
+
+    if (cart.length === 0) {
+
+        alert("Your cart is empty!");
+
+        return;
+    }
+
+    // Generate Receipt Number
+    const receiptNumber = "GB-" + Date.now();
+
+    document.getElementById("receiptNumber").innerText = receiptNumber;
+
+    // Get Current Date and Time
+    const currentDate = new Date();
+
+    document.getElementById("billDate").innerText =
+        currentDate.toLocaleString();
+
+    // Display Bill Items
+    const billItems = document.getElementById("billItems");
+
+    billItems.innerHTML = "";
+
+    let totalPrice = 0;
+
+    cart.forEach(function(product) {
+
+        const itemTotal = product.price * product.quantity;
+
+        totalPrice += itemTotal;
+
+        const item = `
+            <div class="bill-item">
+
+                <span>
+                    ${product.title} × ${product.quantity}
+                </span>
+
+                <strong>
+                    Rs. ${itemTotal.toFixed(2)}
+                </strong>
+
+            </div>
+        `;
+
+        billItems.innerHTML += item;
+
+    });
+
+    // Display Subtotal and Total
+    document.getElementById("billSubtotal").innerText =
+        "Rs. " + totalPrice.toFixed(2);
+
+    document.getElementById("billTotal").innerText =
+        "Rs. " + totalPrice.toFixed(2);
+
+    // Open Bill Modal
+    const billModal = new bootstrap.Modal(
+        document.getElementById("billModal")
+    );
+
+    billModal.show();
+
+});
+
+// Print Bill
+const printBillBtn = document.getElementById("printBillBtn");
+
+printBillBtn.addEventListener("click", function() {
+
+    window.print();
+
+});
+
 // Call function
 loadProducts(); 

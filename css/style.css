@@ -301,3 +301,96 @@ body{
     color: #5b356e;
     margin-bottom: 20px;
 }
+
+.bill-modal {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.bill-header h3 {
+    color: #8e55a4;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.bill-header p {
+    color: #888;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.bill-header h5 {
+    color: #5b356e;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.bill-details p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.bill-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.bill-item span {
+    color: #555;
+}
+
+#billTotal {
+    color: #8e55a4;
+    font-weight: bold;
+}
+
+.bill-footer h5 {
+    color: #8e55a4;
+    font-weight: bold;
+}
+
+.bill-footer p {
+    color: #888;
+    font-size: 13px;
+}
+
+/* Print Only Bill */
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #billModal,
+    #billModal * {
+        visibility: visible;
+    }
+
+    #billModal {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    #billModal .modal-dialog {
+        max-width: 100%;
+        margin: 0;
+    }
+
+    #billModal .modal-content {
+        border: none;
+        box-shadow: none;
+    }
+
+    #billModal .modal-header,
+    #billModal .modal-footer {
+        display: none;
+    }
+
+}
