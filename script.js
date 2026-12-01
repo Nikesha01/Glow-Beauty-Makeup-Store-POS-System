@@ -239,17 +239,26 @@ function displayCart() {
             totalPrice += product.price * product.quantity;
 
             const item = `
-        <div class="cart-item mb-3">
+    <div class="cart-item mb-3">
 
-            <div class="d-flex justify-content-between">
-                <span>${product.title}</span>
-                <strong>Rs. ${(product.price * product.quantity).toFixed(2)}</strong>
-            </div>
+        <div class="d-flex justify-content-between">
+            <span>${product.title}</span>
+            <strong>Rs. ${(product.price * product.quantity).toFixed(2)}</strong>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-2">
 
             <small>Quantity: ${product.quantity}</small>
 
+            <button class="btn btn-sm btn-outline-danger decrease-btn"
+                data-id="${product.id}">
+                −
+            </button>
+
         </div>
-    `;
+
+    </div>
+`;
 
             cartItems.innerHTML += item;
 
@@ -262,6 +271,37 @@ function displayCart() {
     total.innerText = "Rs. " + totalPrice.toFixed(2);
 
 }
+
+// Decrease Product Quantity
+const cartItems = document.getElementById("cartItems");
+
+cartItems.addEventListener("click", function(event) {
+
+    if (event.target.classList.contains("decrease-btn")) {
+
+        const productId = Number(event.target.getAttribute("data-id"));
+
+        const selectedProduct = cart.find(function(product) {
+            return product.id === productId;
+        });
+
+        if (selectedProduct.quantity > 1) {
+
+            selectedProduct.quantity--;
+
+        } else {
+
+            cart = cart.filter(function(product) {
+                return product.id !== productId;
+            });
+
+        }
+
+        displayCart();
+
+    }
+
+});
 
 
 // Add to Cart
@@ -297,6 +337,16 @@ productGrid.addEventListener("click", function (event) {
 
 });
 
+// Clear Cart
+const clearBtn = document.getElementById("clearBtn");
+
+clearBtn.addEventListener("click", function() {
+
+    cart = [];
+
+    displayCart();
+
+});
 
 // Call function
 loadProducts(); 
