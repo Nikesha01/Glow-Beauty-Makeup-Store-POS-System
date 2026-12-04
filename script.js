@@ -4,6 +4,7 @@ const apiURL = "https://dummyjson.com/products/category/beauty";
 
 let allProducts = [];
 let cart = [];
+let sales = [];
 
 async function loadProducts() {
 
@@ -272,16 +273,49 @@ function displayCart() {
 
 }
 
+// Display Sales History
+function displaySalesHistory() {
+
+    const salesHistory = document.getElementById("salesHistory");
+
+    salesHistory.innerHTML = "";
+
+    if (sales.length === 0) {
+        salesHistory.innerHTML = `
+            <tr>
+                <td colspan="3" class="text-center">
+                    No sales yet
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    sales.forEach(function (sale) {
+
+        const row = `
+            <tr>
+                <td>${sale.receiptNumber}</td>
+                <td>${sale.date}</td>
+                <td>Rs. ${sale.total.toFixed(2)}</td>
+            </tr>
+        `;
+
+        salesHistory.innerHTML += row;
+
+    });
+}
+
 // Decrease Product Quantity
 const cartItems = document.getElementById("cartItems");
 
-cartItems.addEventListener("click", function(event) {
+cartItems.addEventListener("click", function (event) {
 
     if (event.target.classList.contains("decrease-btn")) {
 
         const productId = Number(event.target.getAttribute("data-id"));
 
-        const selectedProduct = cart.find(function(product) {
+        const selectedProduct = cart.find(function (product) {
             return product.id === productId;
         });
 
@@ -291,7 +325,7 @@ cartItems.addEventListener("click", function(event) {
 
         } else {
 
-            cart = cart.filter(function(product) {
+            cart = cart.filter(function (product) {
                 return product.id !== productId;
             });
 
@@ -340,7 +374,7 @@ productGrid.addEventListener("click", function (event) {
 // Clear Cart
 const clearBtn = document.getElementById("clearBtn");
 
-clearBtn.addEventListener("click", function() {
+clearBtn.addEventListener("click", function () {
 
     cart = [];
 
@@ -351,7 +385,7 @@ clearBtn.addEventListener("click", function() {
 // Checkout
 const checkoutBtn = document.getElementById("checkoutBtn");
 
-checkoutBtn.addEventListener("click", function() {
+checkoutBtn.addEventListener("click", function () {
 
     if (cart.length === 0) {
 
@@ -362,6 +396,13 @@ checkoutBtn.addEventListener("click", function() {
 
     // Generate Receipt Number
     const receiptNumber = "GB-" + Date.now();
+
+    // Save Sale Details
+    const sale = {
+        receiptNumber: receiptNumber,
+        date: new Date().toLocaleString(),
+        total: 0
+    };
 
     document.getElementById("receiptNumber").innerText = receiptNumber;
 
@@ -378,7 +419,7 @@ checkoutBtn.addEventListener("click", function() {
 
     let totalPrice = 0;
 
-    cart.forEach(function(product) {
+    cart.forEach(function (product) {
 
         const itemTotal = product.price * product.quantity;
 
@@ -409,6 +450,12 @@ checkoutBtn.addEventListener("click", function() {
     document.getElementById("billTotal").innerText =
         "Rs. " + totalPrice.toFixed(2);
 
+    // Save sale to sales array
+    sale.total = totalPrice;
+    sales.push(sale);
+
+    displaySalesHistory();
+
     // Open Bill Modal
     const billModal = new bootstrap.Modal(
         document.getElementById("billModal")
@@ -421,11 +468,50 @@ checkoutBtn.addEventListener("click", function() {
 // Print Bill
 const printBillBtn = document.getElementById("printBillBtn");
 
-printBillBtn.addEventListener("click", function() {
+printBillBtn.addEventListener("click", function () {
 
     window.print();
 
 });
 
+
+// Get Sections
+const newSaleSection = document.getElementById("newSaleSection");
+const salesHistorySection = document.querySelector(".sales-history");
+
+// Hide Sales History at the beginning
+salesHistorySection.style.display = "none";
+
+// Get Navigation Links
+const newSaleLink = document.getElementById("newSaleLink");
+const salesHistoryLink = document.getElementById("salesHistoryLink");
+
+// Get Cart Section
+const cartSection = document.querySelector(".cart-section");
+
+// New Sale Click
+newSaleLink.addEventListener("click", function () {
+
+    newSaleSection.style.display = "block";
+
+    newSaleLink.classList.add("active");
+    salesHistoryLink.classList.remove("active");
+    salesHistorySection.style.display = "none";
+    cartSection.style.display = "block";
+
+});
+
+// Sales History Click
+salesHistoryLink.addEventListener("click", function () {
+
+    newSaleSection.style.display = "none";
+    salesHistorySection.style.display = "block";
+
+    salesHistoryLink.classList.add("active");
+    newSaleLink.classList.remove("active");
+    
+    cartSection.style.display = "none";
+
+});
 // Call function
 loadProducts(); 
